@@ -1,0 +1,104 @@
+<UserControl x:Class="GitLabOfflineSync.Views.SelectFilesStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vm="clr-namespace:GitLabOfflineSync.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="700"
+             d:DataContext="{d:DesignInstance Type=vm:SyncWizardViewModel}">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="选择文件和介质" 
+                  FontSize="18" FontWeight="Bold" 
+                  HorizontalAlignment="Center"/>
+
+        <!-- Media Selection -->
+        <GroupBox Grid.Row="2" Header="可移动介质" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <ComboBox ItemsSource="{Binding AvailableMedia}"
+                             SelectedItem="{Binding SelectedMedia}"
+                             DisplayMemberPath="DriveLetter"
+                             MinWidth="200" VerticalAlignment="Center"/>
+                    <Button Content="刷新" 
+                           Command="{Binding RefreshMediaCommand}"
+                           Margin="10,0" Padding="10,5"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                           Visibility="{Binding SelectedMedia, Converter={StaticResource NullToVisibilityConverter}}">
+                    <TextBlock Text="路径: " FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SelectedMedia.Path}" Margin="5,0"/>
+                    <TextBlock Text="可用空间: " FontWeight="Bold" Margin="20,0,0,0"/>
+                    <TextBlock Text="{Binding SelectedMedia.FreeSpace, Converter={StaticResource BytesToStringConverter}}" Margin="5,0"/>
+                    <TextBlock Text="总空间: " FontWeight="Bold" Margin="20,0,0,0"/>
+                    <TextBlock Text="{Binding SelectedMedia.TotalSpace, Converter={StaticResource BytesToStringConverter}}" Margin="5,0"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- File Selection -->
+        <GroupBox Grid.Row="4" Header="同步文件" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <TextBlock Text="可用的同步文件:" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Content="刷新文件列表" 
+                           Command="{Binding RefreshSyncFilesCommand}"
+                           Margin="20,0" Padding="10,5"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="2" 
+                         ItemsSource="{Binding AvailableSyncFiles}"
+                         AutoGenerateColumns="False"
+                         CanUserAddRows="False"
+                         CanUserDeleteRows="False"
+                         SelectionMode="Extended"
+                         GridLinesVisibility="Horizontal"
+                         HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="选择" 
+                                              Binding="{Binding IsValid, Mode=TwoWay}"
+                                              Width="60"/>
+                        <DataGridTextColumn Header="文件名" 
+                                          Binding="{Binding FileName}" 
+                                          Width="200" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="类型" 
+                                          Binding="{Binding FileType}" 
+                                          Width="80" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="大小" 
+                                          Binding="{Binding FileSize, Converter={StaticResource BytesToStringConverter}}" 
+                                          Width="100" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="创建时间" 
+                                          Binding="{Binding CreatedTime, StringFormat=yyyy-MM-dd HH:mm:ss}" 
+                                          Width="150" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="路径" 
+                                          Binding="{Binding FilePath}" 
+                                          Width="*" IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

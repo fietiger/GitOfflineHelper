@@ -1,0 +1,128 @@
+<UserControl x:Class="GitLabOfflineSync.Views.PreviewStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vm="clr-namespace:GitLabOfflineSync.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="700"
+             d:DataContext="{d:DesignInstance Type=vm:SyncWizardViewModel}">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="预览同步操作" 
+                  FontSize="18" FontWeight="Bold" 
+                  HorizontalAlignment="Center"/>
+
+        <!-- Operation Summary -->
+        <GroupBox Grid.Row="2" Header="操作摘要" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="同步方向:" FontWeight="Bold"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" 
+                          Text="{Binding SyncOperation.Direction, Converter={StaticResource SyncDirectionToStringConverter}}"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="源仓库:" FontWeight="Bold"/>
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding SelectedSourceRepository}"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="目标仓库:" FontWeight="Bold"/>
+                <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding SelectedTargetRepository}"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="介质路径:" FontWeight="Bold"/>
+                <TextBlock Grid.Row="6" Grid.Column="2" Text="{Binding SelectedMedia.Path}"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Selected Files -->
+        <GroupBox Grid.Row="4" Header="选中的文件" Padding="15">
+            <StackPanel>
+                <TextBlock Text="{Binding SyncOperation.SelectedFiles.Count, StringFormat=共选择了 {0} 个文件}" 
+                          FontWeight="Bold" Margin="0,0,0,10"/>
+                <ItemsControl ItemsSource="{Binding SyncOperation.SelectedFiles}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" BorderThickness="1" Margin="2" Padding="5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBlock Grid.Column="0" Text="{Binding FileName}" FontWeight="Bold"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding FileType}" 
+                                              Margin="10,0" Padding="5,2" 
+                                              Background="LightBlue" FontSize="10"/>
+                                    <TextBlock Grid.Column="2" 
+                                              Text="{Binding FileSize, Converter={StaticResource BytesToStringConverter}}" 
+                                              FontSize="10" Foreground="Gray"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Operation Steps -->
+        <GroupBox Grid.Row="6" Header="执行步骤" Padding="15">
+            <StackPanel>
+                <TextBlock Text="即将执行以下操作步骤:" FontWeight="Bold" Margin="0,0,0,10"/>
+                
+                <!-- Steps for Offline to Online -->
+                <StackPanel Visibility="{Binding SyncOperation.Direction, Converter={StaticResource SyncDirectionToVisibilityConverter}, ConverterParameter=OfflineToOnline}">
+                    <TextBlock Text="1. 从离线仓库生成同步文件" Margin="10,2"/>
+                    <TextBlock Text="2. 将同步文件应用到在线仓库" Margin="10,2"/>
+                    <TextBlock Text="3. 推送变更到GitLab远程仓库" Margin="10,2"/>
+                </StackPanel>
+                
+                <!-- Steps for Online to Offline -->
+                <StackPanel Visibility="{Binding SyncOperation.Direction, Converter={StaticResource SyncDirectionToVisibilityConverter}, ConverterParameter=OnlineToOffline}">
+                    <TextBlock Text="1. 从GitLab远程仓库拉取最新变更" Margin="10,2"/>
+                    <TextBlock Text="2. 从在线仓库生成同步文件" Margin="10,2"/>
+                    <TextBlock Text="3. 将同步文件应用到离线仓库" Margin="10,2"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Warning -->
+        <Border Grid.Row="7" Background="LightYellow" BorderBrush="Orange" BorderThickness="1" 
+               Padding="10" Margin="0,10,0,0">
+            <StackPanel>
+                <TextBlock Text="⚠️ 注意事项" FontWeight="Bold" Foreground="Orange"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">
+                    <Run Text="• 请确保目标仓库没有未提交的变更"/>
+                    <LineBreak/>
+                    <Run Text="• 同步过程中请勿断开可移动介质"/>
+                    <LineBreak/>
+                    <Run Text="• 建议在执行前备份重要数据"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

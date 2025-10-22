@@ -1,0 +1,24 @@
+<Application x:Class="GitLabOfflineSync.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:GitLabOfflineSync.Converters">
+    <Application.Resources>
+        <!-- 全局样式和资源 -->
+        
+        <!-- Value Converters -->
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+        <converters:StepToNumberConverter x:Key="StepToNumberConverter"/>
+        <converters:SyncDirectionToStringConverter x:Key="SyncDirectionToStringConverter"/>
+        <converters:SyncDirectionToVisibilityConverter x:Key="SyncDirectionToVisibilityConverter"/>
+        <converters:BytesToStringConverter x:Key="BytesToStringConverter"/>
+        <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <converters:StatusToColorConverter x:Key="StatusToColorConverter"/>
+        <converters:ProgressToVisibilityConverter x:Key="ProgressToVisibilityConverter"/>
+        <converters:ProgressToBackgroundConverter x:Key="ProgressToBackgroundConverter"/>
+        <converters:ProgressToBorderConverter x:Key="ProgressToBorderConverter"/>
+        <converters:ProgressToIconConverter x:Key="ProgressToIconConverter"/>
+        <converters:ErrorMessageToVisibilityConverter x:Key="ErrorMessageToVisibilityConverter"/>
+    </Application.Resources>
+</Application>

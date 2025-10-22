@@ -1,0 +1,92 @@
+<UserControl x:Class="GitLabOfflineSync.Views.SelectDirectionStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vm="clr-namespace:GitLabOfflineSync.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="600"
+             d:DataContext="{d:DesignInstance Type=vm:SyncWizardViewModel}">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="选择同步方向" 
+                  FontSize="18" FontWeight="Bold" 
+                  HorizontalAlignment="Center"/>
+
+        <!-- Direction Selection -->
+        <GroupBox Grid.Row="2" Header="同步方向" Padding="15">
+            <StackPanel>
+                <RadioButton x:Name="OfflineToOnlineRadio" 
+                           Content="离线环境 → 在线环境" 
+                           Margin="5" FontSize="14"
+                           GroupName="SyncDirection"/>
+                <TextBlock Text="将离线环境的变更同步到在线环境，然后推送到GitLab"
+                          Margin="25,0,0,10" FontSize="11" Foreground="Gray"/>
+                
+                <RadioButton x:Name="OnlineToOfflineRadio" 
+                           Content="在线环境 → 离线环境" 
+                           Margin="5" FontSize="14"
+                           GroupName="SyncDirection"/>
+                <TextBlock Text="从GitLab拉取最新变更，然后同步到离线环境"
+                          Margin="25,0,0,10" FontSize="11" Foreground="Gray"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Repository Selection -->
+        <GroupBox Grid.Row="4" Header="仓库选择" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="源仓库:" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="0" Grid.Column="2" 
+                         ItemsSource="{Binding AvailableRepositories}"
+                         SelectedItem="{Binding SelectedSourceRepository}"
+                         MinWidth="300"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="目标仓库:" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="2" Grid.Column="2" 
+                         ItemsSource="{Binding AvailableRepositories}"
+                         SelectedItem="{Binding SelectedTargetRepository}"
+                         MinWidth="300"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Instructions -->
+        <GroupBox Grid.Row="6" Header="说明" Padding="15">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap" Margin="5">
+                    <Run Text="• 离线到在线同步："/>
+                    <Run Text="适用于在离线环境中开发，需要将变更推送到GitLab的场景" Foreground="Gray"/>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="5">
+                    <Run Text="• 在线到离线同步："/>
+                    <Run Text="适用于从GitLab获取最新变更，同步到离线环境的场景" Foreground="Gray"/>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="5">
+                    <Run Text="• 请确保选择的仓库路径正确且可访问" Foreground="Orange"/>
+                </TextBlock>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</UserControl>
